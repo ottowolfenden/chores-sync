@@ -89,6 +89,11 @@ easter-egg-game {
                 --icon-size: 13cqw;
                 position: absolute;
                 padding: 4cqw;
+
+                @media not (hover: hover) {
+                    background-color: transparent;
+                }
+
                 @starting-style {
                     scale: 0;
                 }
