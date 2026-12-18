@@ -7,7 +7,7 @@ members-list {
     button.expand {
         --collapse: 1;
         --size: 16;
-        color: var(--secondary);
+        --color: var(--secondary);
         padding: 4px;
     }
 
