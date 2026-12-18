@@ -63,22 +63,22 @@ export class TurnsList extends LitElement {
         e: Event,
         turn: UiTurn,
         member: UiMember,
-        stateActions: StateActions
+        stateButtons: StateButtons
     ) => {
         queryClosest(e, "[popover]")?.hidePopover();
-        stateActions.state = "loading";
-        stateActions.handleResult(await this.addAssignment(turn, member));
+        stateButtons.state = "loading";
+        stateButtons.handleResult(await this.addAssignment(turn, member));
         this.requestUpdate();
     };
 
     private readonly getTurnHTML = (t: UiTurn) => {
-        let stateActions: StateActions;
+        let stateButtons: StateButtons;
         const id = `${t.chore.id}${t.member.id}${this.date}`;
         return html`
             <div>
                 <span class="chore-name">${t.chore.name}</span>
                 <span class="member-name">${t.member.name}</span>
-                <state-actions
+                <state-buttons
                     .conf=${{
                         normal: {
                             icon: "add",
@@ -90,9 +90,9 @@ export class TurnsList extends LitElement {
                         success: {},
                         error: { msToShow: 2000 }
                     }}
-                    ${ref<StateActions>(el => (stateActions = el))}
+                    ${ref<StateButtons>(el => (stateButtons = el))}
                     state-button-class="transparent small">
-                </state-actions>
+                </state-buttons>
                 <button
                     class="transparent small"
                     popovertarget="${this.section}-t-popover-${id}"
@@ -109,7 +109,7 @@ export class TurnsList extends LitElement {
                                 <button
                                     class="tonal"
                                     @click=${async (e: Event) =>
-                                        this.handleDropdownClick(e, t, m, stateActions)}>
+                                        this.handleDropdownClick(e, t, m, stateButtons)}>
                                     <md-icon>add</md-icon>
                                     <span class="member-name">${m.name}</span>
                                 </button>

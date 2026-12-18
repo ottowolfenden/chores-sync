@@ -3,7 +3,7 @@ import { Cache } from "../classes/cache.js";
 import { UiAssignment } from "../classes/ui-assignment.js";
 import { UiTurn } from "../classes/ui-turn.js";
 import "../components/assignments-list.js";
-import "../components/assignments-state-actions.js";
+import "../components/assignments-state-buttons.js";
 import "../components/turns-list.js";
 
 const section = document.querySelector("section#today")!;
@@ -18,22 +18,22 @@ const ui = {
     assignments: {
         list: assignmentsDiv.querySelector("assignments-list")!,
         message: assignmentsDiv.querySelector("status-message")!,
-        stateActions: assignmentsDiv.querySelector("assignments-state-actions")!
+        stateButtons: assignmentsDiv.querySelector("assignments-state-buttons")!
     }
 };
 
 ui.turns.list.addEventListener("assignment-added", (e: Event) => {
     ui.assignments.message.status = "success";
-    ui.assignments.stateActions.stateDisabled = false;
+    ui.assignments.stateButtons.stateDisabled = false;
     ui.assignments.list.addAssignment(e);
 });
 ui.turns.list.addEventListener(
     "loading-assignment-add",
-    () => (ui.assignments.stateActions.stateDisabled = true)
+    () => (ui.assignments.stateButtons.stateDisabled = true)
 );
 ui.turns.list.addEventListener(
     "assignment-add-failed",
-    () => (ui.assignments.stateActions.stateDisabled = false)
+    () => (ui.assignments.stateButtons.stateDisabled = false)
 );
 
 ui.turns.message.elsToHide = [ui.turns.list];
@@ -48,13 +48,13 @@ ui.turns.message.messages.empty.content = html`
     Create chores in <a href="#settings">Settings</a>.
 `;
 
-ui.assignments.message.elsToHide = [ui.assignments.list, ui.assignments.stateActions];
+ui.assignments.message.elsToHide = [ui.assignments.list, ui.assignments.stateButtons];
 ui.assignments.message.messages.empty = {
     icon: "celebration",
     content: html`Nothing to do!<br />Assign chores with the plus buttons below.`
 };
 
-Object.assign(ui.assignments.stateActions, {
+Object.assign(ui.assignments.stateButtons, {
     assignmentsList: ui.assignments.list,
     turnsList: ui.turns.list,
     message: ui.assignments.message
@@ -74,7 +74,7 @@ section.addEventListener("sectionopen", async () => {
             else if (turns.length == 0) ui.turns.message.status = "empty";
             else {
                 ui.turns.message.status = "success";
-                ui.assignments.stateActions.turns = turns;
+                ui.assignments.stateButtons.turns = turns;
                 ui.turns.list.turns = turns;
             }
         })(),
@@ -84,7 +84,7 @@ section.addEventListener("sectionopen", async () => {
             else if (assignments.length == 0) ui.assignments.message.status = "empty";
             else {
                 ui.assignments.message.status = "success";
-                ui.assignments.stateActions.assignments = assignments;
+                ui.assignments.stateButtons.assignments = assignments;
                 ui.assignments.list.assignments = UiAssignment.cloneAndSum(assignments);
                 setTimeout(() => ui.assignments.list.classList.add("animate"), 150);
             }
@@ -93,7 +93,7 @@ section.addEventListener("sectionopen", async () => {
 });
 
 section.addEventListener("sectionclose", () => {
-    if (ui.assignments.stateActions.state == "active") ui.assignments.stateActions.cancel();
+    if (ui.assignments.stateButtons.state == "active") ui.assignments.stateButtons.cancel();
     ui.turns.list.allDisabled = false;
     ui.assignments.list.classList.remove("animate");
 });

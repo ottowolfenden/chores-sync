@@ -57,7 +57,7 @@ timeline-list {
             }
         }
 
-        assignments-state-actions,
+        assignments-state-buttons,
         button.add {
             display: none;
         }
@@ -105,7 +105,7 @@ timeline-list {
             padding-right: 7px;
         }
 
-        assignments-state-actions,
+        assignments-state-buttons,
         button.add {
             display: flex;
         }
@@ -123,7 +123,7 @@ timeline-list {
             --size: 18;
         }
 
-        assignments-state-actions button,
+        assignments-state-buttons button,
         button.add {
             --size: 15;
 
@@ -139,7 +139,7 @@ timeline-list {
 
         @media ((width <= 470px) or ((width <= 600px) and (width >= 550px))) {
             button.add,
-            assignments-state-actions button[data-cancel] {
+            assignments-state-buttons button[data-cancel] {
                 --collapse: 1;
             }
         }

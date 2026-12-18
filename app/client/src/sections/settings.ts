@@ -4,9 +4,9 @@ import "../components/members-list";
 const section = document.querySelector("section#settings")!;
 const membersList = section.querySelector("members-list")!;
 const message = section.querySelector("status-message")!;
-const stateActions = section.querySelector("state-actions")!;
+const stateButtons = section.querySelector("state-buttons")!;
 
-stateActions.conf = {
+stateButtons.conf = {
     normal: {
         icon: "expand_content",
         label: "Expand all",
@@ -20,7 +20,7 @@ stateActions.conf = {
     }
 };
 
-message.elsToHide = [membersList, stateActions];
+message.elsToHide = [membersList, stateButtons];
 message.caches = [
     Cache.members,
     Cache.currentMember,
@@ -28,13 +28,13 @@ message.caches = [
     Cache.assignmentsToday
 ];
 
-const refreshStateActions = () =>
-    (stateActions.state = membersList.allCollapsed ? "normal" : "active");
+const refreshStateButtons = () =>
+    (stateButtons.state = membersList.allCollapsed ? "normal" : "active");
 
-membersList.addEventListener("collapsetoggle", refreshStateActions);
+membersList.addEventListener("collapsetoggle", refreshStateButtons);
 
 section.addEventListener("sectionopen", async () => {
-    refreshStateActions();
+    refreshStateButtons();
     message.status = "loading";
     const members = await Cache.members.get();
     const currentMember = await Cache.currentMember.get();
@@ -48,5 +48,5 @@ section.addEventListener("sectionopen", async () => {
 });
 section.addEventListener("sectionclose", () => {
     membersList.allCollapsed = true;
-    refreshStateActions();
+    refreshStateButtons();
 });

@@ -8,7 +8,7 @@
     }
 
     @media (width <= 390px) {
-        assignments-state-actions button[data-cancel] {
+        assignments-state-buttons button[data-cancel] {
             --collapse: 1;
         }
     }

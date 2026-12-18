@@ -1,5 +1,5 @@
 import { customElement, property } from "lit/decorators.js";
-import { StateActions, type Conf, type State } from "./state-actions";
+import { StateButtons, type Conf, type State } from "./state-buttons";
 import { Cache, type CacheData } from "../classes/cache";
 import { replaceAssignments } from "../functions/db-set";
 import { vibrate } from "../functions/haptics";
@@ -7,8 +7,8 @@ import { getDayDiff } from "../functions/date-utils";
 import { UiAssignment } from "../classes/ui-assignment";
 import { UiTurn } from "../classes/ui-turn";
 
-@customElement("assignments-state-actions")
-export class AssignmentsStateActions extends StateActions {
+@customElement("assignments-state-buttons")
+export class AssignmentsStateButtons extends StateButtons {
     protected createRenderRoot = () => this;
 
     @property({ attribute: false }) assignments!: UiAssignment[];

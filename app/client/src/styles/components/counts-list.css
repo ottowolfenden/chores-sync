@@ -48,7 +48,7 @@ counts-list {
                 grid-template-columns: 2fr 3fr 2fr;
             }
 
-            state-actions [data-cancel] {
+            state-buttons [data-cancel] {
                 --collapse: 1;
             }
         }
@@ -58,7 +58,7 @@ counts-list {
                 .total-count {
                     display: none;
                 }
-                state-actions {
+                state-buttons {
                     margin-left: auto;
                 }
             }
@@ -79,7 +79,7 @@ counts-list {
             margin-left: 4px;
         }
 
-        state-actions,
+        state-buttons,
         .total-count {
             margin-left: auto;
         }
@@ -97,11 +97,11 @@ counts-list {
             }
         }
 
-        &:has(+ ul[inert]) state-actions {
+        &:has(+ ul[inert]) state-buttons {
             display: none;
         }
 
-        &:not(:has(+ ul[inert])) state-actions {
+        &:not(:has(+ ul[inert])) state-buttons {
             margin-left: 10px;
         }
 
@@ -169,7 +169,7 @@ counts-list {
         }
     }
 
-    state-actions {
+    state-buttons {
         &[state="loading"] button,
         &[state="success"] button {
             background-color: transparent;

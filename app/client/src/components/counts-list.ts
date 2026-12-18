@@ -7,7 +7,7 @@ import { setCount } from "../functions/db-set.js";
 import { vibrate } from "../functions/haptics";
 import { UiCount } from "../classes/ui-count";
 import { UiMember } from "../classes/ui-member";
-import type { Conf } from "./state-actions";
+import type { Conf } from "./state-buttons";
 
 @customElement("counts-list")
 export class CountsList extends LitElement {
@@ -28,23 +28,23 @@ export class CountsList extends LitElement {
     }
     set allCollapsed(collapse: boolean) {
         this.detailsULs.forEach(d =>
-            this.toggleCollapse(d, d.parentElement?.querySelector("state-actions"), collapse)
+            this.toggleCollapse(d, d.parentElement?.querySelector("state-buttons"), collapse)
         );
     }
 
     private readonly toggleCollapse = (
         detailsUL: HTMLElement,
-        stateActions: StateActions | null | undefined,
+        stateButtons: StateButtons | null | undefined,
         collapse?: boolean
     ) => {
-        if (!stateActions) return;
+        if (!stateButtons) return;
         collapse ??= !detailsUL.inert;
         detailsUL.inert = collapse;
         detailsUL.parentElement
             ?.querySelector<MdIcon>(".expand md-icon")
             ?.setIcon(detailsUL.inert ? "keyboard_arrow_down" : "keyboard_arrow_up");
         this.dispatchEvent(new Event("collapsetoggle"));
-        if (stateActions.state == "active") stateActions.cancel();
+        if (stateButtons.state == "active") stateButtons.cancel();
     };
 
     private readonly startEdit = (countDiv: HTMLElement) => {
@@ -86,12 +86,12 @@ export class CountsList extends LitElement {
     private readonly getCountHTML = (c: UiCount) => {
         let countDiv: HTMLElement;
         let detailsUL: HTMLElement;
-        let stateActions: StateActions;
+        let stateButtons: StateButtons;
         return html`
             <div class="count" ${ref(el => (countDiv = el))}>
                 <div
                     class="chore"
-                    @click=${() => this.toggleCollapse(detailsUL, stateActions)}>
+                    @click=${() => this.toggleCollapse(detailsUL, stateButtons)}>
                     <span class="chore-name">${c.choreName}</span>
                     <span class="total-count" ?data-visible=${!this.currentMember?.isAdmin}>
                         <span class="num">
@@ -99,7 +99,7 @@ export class CountsList extends LitElement {
                         </span>
                         <span class="suffix"> total</span>
                     </span>
-                    <state-actions
+                    <state-buttons
                         .conf=${{
                             normal: {
                                 icon: "edit",
@@ -121,7 +121,7 @@ export class CountsList extends LitElement {
                             }
                         } as Conf}
                         ?hidden=${!this.currentMember?.isAdmin}
-                        ${ref<StateActions>(el => (stateActions = el))}></state-actions>
+                        ${ref<StateButtons>(el => (stateButtons = el))}></state-buttons>
                     <button class="expand transparent">
                         <md-icon>keyboard_arrow_down</md-icon>
                     </button>
@@ -136,7 +136,7 @@ export class CountsList extends LitElement {
                                     .value=${mc.total}
                                     @input=${(e: Event) => this.changeNum(e, mc)}
                                     @keydown=${async (e: KeyboardEvent) => {
-                                        if (e.key == "Enter") await stateActions.run();
+                                        if (e.key == "Enter") await stateButtons.run();
                                     }}></num-input>
                                 <span class="count-text">
                                     <span class="num">${mc.total}</span>

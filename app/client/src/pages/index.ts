@@ -6,7 +6,7 @@ if (!(await checkAccess())) location.replace("login.html");
 else
     await Promise.all([
         import("../components/md-icon.js"),
-        import("../components/state-actions.js"),
+        import("../components/state-buttons.js"),
         import("../components/num-input.js"),
         import("../components/section-nav.js"),
         import("../components/status-message.js"),

@@ -159,14 +159,14 @@ export class TimelineList extends LitElement {
         const turnsDialog = li?.querySelector("dialog");
         const turnsList = li?.querySelector("turns-list");
         const message = li?.querySelector("status-message");
-        const stateActions = li?.querySelector("assignments-state-actions") ?? null;
+        const stateButtons = li?.querySelector("assignments-state-buttons") ?? null;
         const addButton = li?.querySelector<HTMLButtonElement>("button.add") ?? null;
 
         if (!assignmentsList || !turnsList || !turnsDialog || !message) return;
         if (!expanded) {
             this.cleanupExpand(
                 assignmentsList,
-                stateActions,
+                stateButtons,
                 turnsDialog,
                 turnsList,
                 message,
@@ -183,9 +183,9 @@ export class TimelineList extends LitElement {
         turnsList.removeEventListener("assignment-added", addAssignment);
         turnsList.addEventListener("assignment-added", addAssignment);
 
-        message.elsToHide = [assignmentsList, stateActions];
-        if (stateActions)
-            Object.assign(stateActions, {
+        message.elsToHide = [assignmentsList, stateButtons];
+        if (stateButtons)
+            Object.assign(stateButtons, {
                 assignmentsList,
                 turnsList,
                 message,
@@ -202,7 +202,7 @@ export class TimelineList extends LitElement {
         } else if (assignments.length == 0) message.status = "empty";
         else {
             message.status = "success";
-            if (stateActions) Object.assign(stateActions, { assignments, turns });
+            if (stateButtons) Object.assign(stateButtons, { assignments, turns });
             assignmentsList.assignments = UiAssignment.cloneAndSum(assignments);
             setTimeout(() => assignmentsList.classList.add("animate"), 150);
         }
@@ -212,7 +212,7 @@ export class TimelineList extends LitElement {
 
     private cleanupExpand = (
         assignmentsList: AssignmentsList,
-        stateActions: AssignmentsStateActions | null,
+        stateButtons: AssignmentsStateButtons | null,
         turnsDialog: HTMLDialogElement,
         turnsList: TurnsList,
         message: StatusMessage,
@@ -220,7 +220,7 @@ export class TimelineList extends LitElement {
     ) => {
         assignmentsList.assignments = [];
         assignmentsList.classList.remove("animate");
-        stateActions?.cancel();
+        stateButtons?.cancel();
         turnsDialog.close();
         turnsList.turns = [];
         message.removeAttribute("success");
@@ -360,8 +360,8 @@ export class TimelineList extends LitElement {
                                               }}>
                                               <md-icon>add</md-icon><span>Add</span>
                                           </button>
-                                          <assignments-state-actions date=${d}>
-                                          </assignments-state-actions>
+                                          <assignments-state-buttons date=${d}>
+                                          </assignments-state-buttons>
                                       `
                                     : ""}
                                 <span class="short-date">${formatDateShort(d)}</span>

@@ -4,12 +4,12 @@ import "../components/counts-list";
 const section = document.querySelector("section#count")!;
 
 const ui = {
-    stateActions: section.querySelector("state-actions")!,
+    stateButtons: section.querySelector("state-buttons")!,
     list: section.querySelector("counts-list")!,
     message: section.querySelector("status-message")!
 };
 
-ui.stateActions.conf = {
+ui.stateButtons.conf = {
     normal: {
         icon: "expand_content",
         label: "Expand all",
@@ -23,16 +23,16 @@ ui.stateActions.conf = {
     }
 };
 
-ui.message.elsToHide = [ui.list, ui.stateActions];
+ui.message.elsToHide = [ui.list, ui.stateButtons];
 ui.message.caches = [Cache.counts, Cache.members];
 
-const refreshStateActions = () =>
-    (ui.stateActions.state = ui.list.allCollapsed ? "normal" : "active");
+const refreshStateButtons = () =>
+    (ui.stateButtons.state = ui.list.allCollapsed ? "normal" : "active");
 
-ui.list.addEventListener("collapsetoggle", refreshStateActions);
+ui.list.addEventListener("collapsetoggle", refreshStateButtons);
 
 section.addEventListener("sectionopen", async () => {
-    refreshStateActions();
+    refreshStateButtons();
     if (!Cache.counts.isCached) ui.message.status = "loading";
     const counts = await Cache.counts.get();
     if (counts == null) ui.message.status = "error";
@@ -45,5 +45,5 @@ section.addEventListener("sectionopen", async () => {
 
 section.addEventListener("sectionclose", () => {
     ui.list.allCollapsed = true;
-    refreshStateActions();
+    refreshStateButtons();
 });

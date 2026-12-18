@@ -29,8 +29,8 @@ export type Conf = {
 };
 export type State = "normal" | "active" | "loading" | "success" | "error";
 
-@customElement("state-actions")
-export class StateActions extends LitElement {
+@customElement("state-buttons")
+export class StateButtons extends LitElement {
     protected createRenderRoot = () => this;
 
     @property({ type: Object }) conf: Conf = {};
