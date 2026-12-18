@@ -1,7 +1,7 @@
 #!/bin/bash
 
 wrangler pages secret bulk .env
-cd app/server/cron
+cd app/server/cron || exit
 wrangler secret bulk ../../../.env
 
 if [[ $1 == "deploy" ]]; then

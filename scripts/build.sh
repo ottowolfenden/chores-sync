@@ -1,9 +1,7 @@
 #!/bin/bash
 
-set -e
-
-tsc -p app/client/tsconfig.json --noEmit
-tsc -p app/server/tsconfig.json --noEmit
+tsc -p app/client/tsconfig.json --noEmit || exit 1
+tsc -p app/server/tsconfig.json --noEmit || exit 1
 
 node scripts/fetch-material-symbols.mjs
 
@@ -12,7 +10,7 @@ mkdir -p app/client/dist/assets
 
 cp app/client/src/*.html app/client/src/robots.txt app/client/dist 2>/dev/null || true
 cp app/client/src/assets/* app/client/dist/assets 2>/dev/null || true
-cp -r app/client/src/assets/icons app/client/dist/assets
+cp -R app/client/src/assets/icons app/client/dist/assets
 
 esbuildopts=(
     --outdir=app/client/dist

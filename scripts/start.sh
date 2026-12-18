@@ -1,14 +1,12 @@
 #!/bin/bash
 
-set -e
-
 if [[ $1 == cron ]]; then
-    cd app/server/cron
+    cd app/server/cron || exit 1
     wrangler dev --env-file ../../../.env
 else
-    npm run build
-    adb kill-server || true
-    adb start-server || true
-    adb reverse tcp:8788 tcp:8788 || true
+    npm run build || exit 1
+    adb kill-server
+    adb start-server
+    adb reverse tcp:8788 tcp:8788
     wrangler pages dev --cwd app/server ../client/dist
 fi
